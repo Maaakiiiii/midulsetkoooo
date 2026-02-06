@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mi Dulset💙</title>
+
+<style>
+
+  @keyframes breathing {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+
+
+
+
+@keyframes popTilt {
+  0% {
+    transform: scale(1) rotate(0deg); /* start normal */
+  }
+  50% {
+    transform: scale(1.15) rotate(var(--rotate)); /* grow + tilt */
+  }
+  100% {
+    transform: scale(1) rotate(var(--rotate)); /* settle at normal size with tilt */
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.05);  /* slightly bigger */
+  }
+  50% {
+    transform: scale(1.1);   /* peak of heartbeat */
+  }
+  75% {
+    transform: scale(1.05);  /* settle down */
+  }
+}
+
+
+
+
+#yes, #no {
+  font-size: 22px;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  animation: heartbeat 1.2s infinite; /* apply heartbeat */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+
+.card {
+
+  width: 160px;
+  height: 220px;
+  background: #9bbcff;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease; /* for hover */
+
+}
+
+/* Hover effect: grow slightly more on hover */
+.card:hover {
+  transform: scale(1.1) rotate(var(--rotate)); /* slightly bigger while keeping tilt */
+}
+
+/* ========== GLOBAL ========== */
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(#e6f2ff, #cfe4ff);
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.active { display: block; }
+
+/* ========== GAME SCREEN ========== */
+#game { background: url('bg1.png') center/cover no-repeat; }
+
+#basket {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 80px;
+}
+
+#score {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 36px;
+  font-weight: bold;
+  color: #1e4fa3;
+}
+
+.heart {
+  position: absolute;
+  font-size: 48px;
+  pointer-events: none;
+}
+
+/* ========== VALENTINE SCREEN ========== */
+#valentine {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 25px;
+  background: url('bg1.png') center/cover no-repeat;
+  
+}
+
+#valentine x {
+   background: url('bg1.png') center/cover no-repeat;
+  }
+
+#valentine.active {
+  display: flex;
+}
+
+#valentine h1 {
+ animation: breathing 3s ease-in-out infinite; 
+  font-size: 50px;
+  color: #1e4fa3;
+  text-shadow: 0 0 15px rgba(30,79,163,0.35);
+}
+
+#valentine p {
+ animation: breathing 3s ease-in-out infinite; 
+  font-size: 22px;
+  color: #3a6fb0;
+    text-shadow: 0 0 15px rgba(30,79,163,0.35);
+}
+
+button {
+  font-size: 22px;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 30px;       /* keeps it rounded */
+  cursor: pointer;
+  transition: left 0.4s ease, top 0.4s ease, transform 0.3s, box-shadow 0.3s ease;
+
+  /* Shadow around the button */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* x-offset, y-offset, blur, color */
+}
+
+/* Optional: hover effect for a stronger shadow */
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+
+#yes { background: #1e4fa3; color: white; }
+#yes:hover { transform: scale(1.1); }
+
+#no {
+  background: #9bbcff;
+  color: #1e4fa3;
+  position: absolute;
+  left: 180px;
+  top: 90px;
+  transition: left 0.5s cubic-bezier(0.25,0.46,0.45,0.94),
+              top 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+/* Warning popup */
+#warning {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background: white;
+  padding: 18px 30px;
+  border-radius: 30px;
+  font-size: 22px;
+  color: #1e4fa3;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: 0.3s;
+  z-index: 20;
+}
+
+#warning.show { transform: translateX(-50%) scale(1); }
+
+
+/* ========== CARD SCREEN ========== */
+
+
+
+#cards {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: url('bg2.png') center/cover no-repeat;
+ 
+}
+
+#cards h1 {
+  font-size: 42px;
+  color: #1e4fa3;
+  margin: 0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 160px);
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.card {
+  width: 160px;
+  height: 220px;
+  border-radius: 20px;
+  cursor: pointer;
+ position: relative;
+
+
+  /* Glassy card look */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.15)
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border: 2px solid rgba(255, 255, 255, 0.4);
+
+  /* Soft floating shadow */
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.25),
+    inset 0 0 20px rgba(255, 255, 255, 0.25);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+
+  background: linear-gradient(
+  135deg,
+  rgba(210, 230, 255, 0.45),
+  rgba(180, 210, 255, 0.15)
+);
+
+}
+/* First 3 cards → white heart */
+.card:nth-child(-n+3)::before {
+  color: white;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+}
+
+/* Last 3 cards → blue heart */
+.card:nth-child(n+4)::before {
+  color: #1e4fa3;
+  text-shadow: 0 0 12px rgba(30, 79, 163, 0.7);
+}
+
+.card:hover {
+  transform: scale(1.07) translateY(-6px);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.3),
+    inset 0 0 25px rgba(255, 255, 255, 0.35);
+}
+
+
+.card::before {
+  content: "❤";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 64px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+
+
+/* Dimming overlay when popup is open */
+#cards.popup-open::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  transition: 0.3s;
+  pointer-events: auto;
+}
+
+#cards.popup-open .card {
+  pointer-events: none;
+}
+
+
+
+.card.used { opacity: 0.4; pointer-events: none; }
+
+
+/* ========== POLAROID POPUP ========== */
+#polaroidPopup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: 0.4s;
+  z-index: 15;
+}
+
+#polaroidPopup.show { transform: translate(-50%, -50%) scale(1); }
+
+@keyframes breathing {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+#polaroidPopup img {
+  width: 400px;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: block;
+  border-radius: 8px;
+  filter: drop-shadow(0 0 30px rgba(255,255,255,0.8));
+  animation: breathing 3s ease-in-out infinite;
+}
+
+#closePolaroid {
+  display: none;
+}
+
+
+
+
+#startBtn {
+  font-size: 28px;
+  padding: 20px 50px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  background: #1e4fa3;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#startBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+.screen {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.screen.active {
+  display: flex; /* or block depending on layout */
+  opacity: 1;
+}
+
+.screen { display: none; }
+.screen.active { display: flex; justify-content: center; align-items: center; flex-direction: column; }
+
+h1 {
+  font-size: 64px;
+  text-align: center;
+  color: #1e4fa3;
+  text-shadow:
+    0 0 10px #1e4fa3,
+    0 0 20px #9bbcff,
+    0 0 30px #cfe4ff;
+    animation: breathing 3s ease-in-out infinite;
+
+}
+#flowerPopup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: 0.4s ease;
+  z-index: 20;
+}
+
+#flowerPopup.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#flowerPopup img {
+  width: 1000px;          /* bigger image */
+  max-width: 90vw;       /* responsive */
+  border-radius: 12px;
+  filter: drop-shadow(0 10px 20px rgb(255, 255, 255)); /* nice shadow on transparent bg */
+  animation: popTilt 0.6s ease forwards; /* optional pop animation */
+}
+
+
+
+
+</style>
+</head>
+
+<body>
+<!-- FLOWER POPUP -->
+<div id="flowerPopup">
+  <button id="closeFlower">✕</button>
+  <img src="flower.png" alt="Flower Bouquet">
+</div>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="screen active">
+  <h1>HOLAAA MY LOVEEE! </h1>
+  <button id="startBtn">CLICK ME TO START PO!💙</button>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="game" class="screen"> <!-- REMOVE active -->
+  <div id="score">Score: 0</div>
+  <div id="basket">🧺</div>
+</div>
+
+
+
+<div id="speech" style="position: fixed; font-size: 20px; color: #1e4fa3; pointer-events: none; display: none;">SAY YES 💙</div>
+
+
+<!-- SCREEN 3: VALENTINE -->
+<div id="valentine" class="screen">
+  <h1>Will you be my Valentine?</h1>
+<p style="font-size: 30px; ">LANGLANG NAKOOOOOO</p>
+
+
+  <div class="buttons">
+    <button id="yes">YES 💙</button>
+    <button id="no">NO 🙃</button>
+  </div>
+</div>
+
+<!-- SCREEN 2: CARDS -->
+<div id="cards" class="screen">
+  <h1>Pick a Card 💙</h1>
+
+  <div class="card-grid">
+
+    <div class="card" data-image="1.png">
+      <div class="card-inner">
+        <div class="card-front"></div>
+        <div class="card-back"></div>
+      </div>
+    </div>
+
+    <div class="card" data-image="2.png">
+      <div class="card-inner">
+        <div class="card-front"></div>
+        <div class="card-back"></div>
+      </div>
+    </div>
+
+    <div class="card" data-image="3.png">
+      <div class="card-inner">
+        <div class="card-front"></div>
+        <div class="card-back"></div>
+      </div>
+    </div>
+
+    <div class="card" data-image="4.png">
+      <div class="card-inner">
+        <div class="card-front"></div>
+        <div class="card-back"></div>
+      </div>
+    </div>
+
+    <div class="card" data-image="5.png">
+      <div class="card-inner">
+        <div class="card-front"></div>
+        <div class="card-back"></div>
+      </div>
+    </div>
+
+    <div class="card" data-image="6.png">
+      <div class="card-inner">
+        <div class="card-front"></div>
+        <div class="card-back"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="basketSpeech" style="
+    position: fixed;
+    font-size: 20px;
+    color: #6078ff;
+    pointer-events: none;
+    display: none;
+    background: white;
+    border: 3px solid #2a4aff;
+    border-radius: 12px;
+    padding: 8px 15px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+"></div>
+
+
+<!-- POLAROID POPUP -->
+<div id="polaroidPopup">
+  <button id="closePolaroid">✕</button>
+  <img src="polaroid.png">
+</div>
+
+<div id="warning">SAY YES DARLING 💙</div>
+
+<script>
+/* ========== GAME LOGIC ========== */
+// Audio
+const bgMusic = new Audio("music.mp3");
+bgMusic.loop = true;
+bgMusic.volume = 0.5;
+
+// Start Screen elements
+const startScreen = document.getElementById("startScreen");
+const startBtn = document.getElementById("startBtn");
+const game = document.getElementById("game");
+
+startBtn.addEventListener("click", () => {
+  startScreen.classList.remove("active"); // hide start screen
+  game.classList.add("active");           // show game screen
+
+
+  game.classList.add("active");           // show game screen
+  bgMusic.play();                          // play music
+});
+
+// ========== GAME LOGIC ==========
+const basket = document.getElementById("basket");
+const scoreText = document.getElementById("score");
+const valentine = document.getElementById("valentine");
+const cardsScreen = document.getElementById("cards");
+
+let score = 0;
+const targetScore = 10; // catch 1 heart
+
+document.addEventListener("mousemove", e => {
+  basket.style.left = e.clientX + "px";
+});
+
+const heartInterval = setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "💙";
+  heart.style.left = Math.random() * (window.innerWidth - 50) + "px";
+  heart.style.top = "-50px";
+  game.appendChild(heart);
+
+  heart.style.animation = "heartbeat 1s infinite";  // heart beats while falling
+
+  const fall = setInterval(() => {
+    heart.style.top = heart.offsetTop + 5 + "px";
+
+    const b = basket.getBoundingClientRect();
+    const h = heart.getBoundingClientRect();
+
+    if (h.bottom > b.top && h.left < b.right && h.right > b.left) {
+      score++;
+      scoreText.textContent = "Score: " + score;
+      heart.remove();
+      clearInterval(fall);
+
+  showBasketMessage();
+
+      if (score >= targetScore) {
+        clearInterval(heartInterval);
+        game.classList.remove("active");
+        valentine.classList.add("active"); // auto Valentine
+      }
+    }
+
+    if (heart.offsetTop > window.innerHeight) {
+      heart.remove();
+      clearInterval(fall);
+    }
+  }, 20);
+}, 900);
+
+/* ========== CARD + POLAROID LOGIC ========== */
+const cards = document.querySelectorAll(".card");
+
+function animateCards() {
+  cards.forEach(card => {
+    // Random tilt between -8 and 8 degrees
+    const angle = (Math.random() * 16 - 8).toFixed(2);
+    card.style.setProperty("--rotate", `${angle}deg`);
+
+    // Apply animation
+    card.style.animation = "popTilt 0.6s ease forwards";
+  });
+}
+
+const popup = document.getElementById("polaroidPopup");
+const closePolaroid = document.getElementById("closePolaroid");
+
+// --- FLOWER POPUP ---
+const flowerPopup = document.getElementById("flowerPopup");
+const closeFlower = document.getElementById("closeFlower");
+
+// Track opened cards
+let openedCards = 0;
+const totalCards = cards.length;
+
+cards.forEach(card => {
+  card.addEventListener("click", () => {
+    if (!card.classList.contains("used")) {
+      card.classList.add("used");
+      openedCards++;
+    }
+
+    // Show polaroid popup
+    const imageSrc = card.getAttribute("data-image");
+    popup.querySelector("img").src = imageSrc;
+    popup.classList.add("show");
+    cardsScreen.classList.add("popup-open");
+  });
+});
+
+// Close polaroid popup
+closePolaroid.onclick = () => {
+  popup.classList.remove("show");
+  cardsScreen.classList.remove("popup-open");
+
+  // If all cards opened, show flower
+  if (openedCards === totalCards) {
+    flowerPopup.classList.add("active"); // show flower popup
+  }
+};
+
+// Close flower popup
+closeFlower.onclick = () => {
+  // Ask to try again
+  const retry = confirm("💐 Try again? 💐");
+  if (retry) {
+    // Reset everything
+    flowerPopup.classList.remove("active");
+    openedCards = 0;
+    cards.forEach(c => c.classList.remove("used"));
+    cardsScreen.classList.remove("active");
+    valentine.classList.remove("active");
+    game.classList.add("active");
+    score = 0;
+    scoreText.textContent = "Score: 0";
+  } else {
+    // Just close the flower popup
+    flowerPopup.classList.remove("active");
+  }
+};
+
+
+// Close polaroid popup
+popup.addEventListener("click", (e) => {
+  if (e.target === popup || e.target === popup.querySelector("img")) {
+    popup.classList.remove("show");
+    cardsScreen.classList.remove("popup-open"); // remove dim
+
+    // Check if all cards are opened
+    if (openedCards >= cards.length) {
+      setTimeout(() => {
+        flowerPopup.classList.add("show");
+      }, 200); // small delay so user sees the transition
+    }
+  }
+});
+
+closePolaroid.onclick = () => {
+  popup.classList.remove("show");
+  cardsScreen.classList.remove("popup-open");
+
+  // Check if last card
+  if (openedCards >= cards.length) {
+    setTimeout(() => {
+      flowerPopup.classList.add("show");
+    }, 200);
+  }
+};  
+
+
+// --- FLOWER POPUP CLOSE ---
+closeFlower.addEventListener("click", () => {
+  flowerPopup.classList.remove("show");
+});
+
+
+/* ========== VALENTINE LOGIC ========== */
+const noBtn = document.getElementById("no");
+const warning = document.getElementById("warning");
+
+
+const basketSpeech = document.getElementById("basketSpeech");
+
+// Compliment messages
+const basketMessages = [
+  "WOW IDOLAAA",
+  "NICEE!",
+  "GOO BRUVIEEE",
+  "KA MAAYO BA ANA?!",
+  "GOO GOO GOO",
+  "MAYA OH? HAHAHA",
+  "KISS KO BI? HAHAHA",
+  "DABEST TALGA TO SYAA",
+  "GRABEHAAAA",
+  "GALENGGG!! HAHAHA"
+];
+
+let basketMessageIndex = 0;
+
+// Function to show message above basket
+function showBasketMessage() {
+  const msg = basketMessages[basketMessageIndex];
+  basketMessageIndex = (basketMessageIndex + 1) % basketMessages.length;
+
+  basketSpeech.textContent = msg;
+  basketSpeech.style.left = (basket.offsetLeft + basket.offsetWidth/2 - basketSpeech.offsetWidth/2) + "px";
+  basketSpeech.style.top = (basket.offsetTop - 40) + "px"; // 40px above basket
+  basketSpeech.style.opacity = "1";
+  basketSpeech.style.transform = "translateY(0px)";
+  basketSpeech.style.transition = "transform 0.5s ease, opacity 0.5s ease";
+  basketSpeech.style.display = "block";
+
+  setTimeout(() => {
+    basketSpeech.style.transform = "translateY(-20px)";
+    basketSpeech.style.opacity = "0";
+  }, 1000);
+}
+
+// ====== NO BUTTON SPEECH BUBBLE ======
+
+// Create the speech bubble element
+const speech = document.createElement("div");
+speech.style.position = "fixed";           // fixed so it moves with viewport
+speech.style.fontSize = "20px";            // text size
+speech.style.color = "#1e4fa3";            // text color
+speech.style.pointerEvents = "none";       // clicks pass through
+speech.style.display = "none";             // hide initially
+speech.style.background = "white";         // white rectangle background
+speech.style.border = "3px solid #1e4fa3"; // blue border
+speech.style.borderRadius = "12px";        // rounded corners
+speech.style.padding = "8px 15px";         // space inside rectangle
+speech.style.fontWeight = "bold";          // bold text
+speech.style.textAlign = "center";         // center text
+speech.style.whiteSpace = "nowrap";        // prevent text wrap
+speech.style.boxShadow = "0 4px 10px rgba(0,0,0,0.2)"; // subtle shadow
+document.body.appendChild(speech);
+
+let messageIndex = 0; // start from the first message
+
+// Rage-baiting messages
+const messages = [
+  "SAY YES 💙", "DIKOOO😂", "DILI NI NIMO MADAKPAN😜", "NAURRRR!!!!",
+  "BALA KA DIRA HAHA🤪", "NO NO NO", "MISSED IT! 🤪", "NOT TODAY 😤",
+  "TOO SLOW😂", "HAHAHAHAHAHA"
+];
+
+// Function to move NO button and show speech bubble
+function moveNoBtn() {
+  // Move NO button randomly
+  noBtn.style.position = "fixed";
+  noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+
+  // Show next message in order
+  const msg = messages[messageIndex];
+  speech.textContent = msg;
+
+  // Increment index, loop back if needed
+  messageIndex = (messageIndex + 1) % messages.length;
+
+  // Position speech above the button
+  speech.style.left = (noBtn.offsetLeft + noBtn.offsetWidth / 2 - speech.offsetWidth / 2) + "px";
+  speech.style.top = (noBtn.offsetTop - 40) + "px"; // 40px above button
+
+  // Reset animation
+  speech.style.opacity = "1";
+  speech.style.transform = "translateY(0px)";
+  speech.style.transition = "transform 0.5s ease, opacity 0.5s ease";
+  speech.style.display = "block";
+
+  // Float up and fade out after 1 second
+  setTimeout(() => {
+    speech.style.transform = "translateY(-20px)";
+    speech.style.opacity = "0";
+  }, 1000);
+}
+
+
+// Hover → move + talk
+noBtn.addEventListener("mouseover", moveNoBtn);
+
+// Click → show warning + move + talk
+noBtn.addEventListener("click", () => {
+  warning.classList.add("show");
+  setTimeout(() => warning.classList.remove("show"), 1500);
+
+  moveNoBtn();
+});
+
+document.getElementById("yes").onclick = () => {
+  valentine.classList.remove("active");
+  cardsScreen.classList.add("active"); // show cards
+
+  // Reset card states
+  cards.forEach(card => card.classList.remove("used"));
+
+  // Apply pop + tilt to each card
+  cards.forEach(card => {
+    // Random tilt between -8 and 8 degrees
+    const angle = (Math.random() * 16 - 8).toFixed(2);
+    card.style.setProperty("--rotate", `${angle}deg`);
+
+    // Trigger popTilt animation
+    card.style.animation = "popTilt 0.6s ease forwards";
+  });
+};
+
+
+
+
+
+</script>
+
+</body>
+</html>
